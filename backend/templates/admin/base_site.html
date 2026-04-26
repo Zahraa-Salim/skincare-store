@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% load static i18n %}
+
+{% block title %}{{ title }} | Naturals by Earth{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+  <a href="{% url 'lumiere_admin:index' %}">
+    Naturals <span style="color:#C8A96E;font-weight:400;font-style:italic">by Earth</span>
+  </a>
+</h1>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="{% static 'admin/css/lumiere.css' %}" rel="stylesheet">
+{% endblock %}

@@ -1,0 +1,235 @@
+/* ── 1. Google Fonts ─────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ── 2. CSS custom-property overrides ───────────────────────────────────── */
+:root {
+  --primary:                  #5C8A5A;
+  --secondary:                #3D6E3B;
+  --accent:                   #C8A96E;
+  --primary-fg:               #F7F5F0;
+
+  --body-fg:                  #2C1810;
+  --body-bg:                  #F7F5F0;
+  --body-quiet-color:         #7A6A5A;
+  --body-loud-color:          #1A0E08;
+
+  --header-color:             #F7F5F0;
+  --header-branding-color:    #C8A96E;
+  --header-bg:                #2C1810;
+  --header-link-color:        #F7F5F0;
+
+  --breadcrumbs-fg:           #D4C9C0;
+  --breadcrumbs-link-fg:      #F7F5F0;
+  --breadcrumbs-bg:           #3D6E3B;
+
+  --link-fg:                  #5C8A5A;
+  --link-hover-color:         #3D6E3B;
+  --link-selected-fg:         #3D6E3B;
+
+  --hairline-color:           #E4DDD5;
+  --border-color:             #D4C9C0;
+
+  --darkened-bg:              #EDF0E8;
+  --selected-bg:              #DDE8DD;
+  --selected-row:             #F5EFE4;
+
+  --button-fg:                #F7F5F0;
+  --button-bg:                #5C8A5A;
+  --button-hover-bg:          #3D6E3B;
+  --default-button-bg:        #2C1810;
+  --default-button-hover-bg:  #1A0E08;
+  --close-button-bg:          #7A6A5A;
+  --close-button-hover-bg:    #5A4A3A;
+  --delete-button-bg:         #C87070;
+  --delete-button-hover-bg:   #A85050;
+
+  --error-fg:                 #C87070;
+  --message-success-bg:       #E8F0E8;
+  --message-warning-bg:       #FBF3E4;
+  --message-error-bg:         #F9ECEC;
+}
+
+/* ── 3. Typography ───────────────────────────────────────────────────────── */
+body, input, select, textarea {
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+#branding h1,
+#branding h1 a,
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* ── 4. Header ───────────────────────────────────────────────────────────── */
+#header {
+  background: #2C1810;
+  border-bottom: 2px solid #C8A96E;
+  padding: 12px 20px;
+}
+#branding h1 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #F7F5F0;
+}
+#branding h1 a { color: #F7F5F0; }
+#branding h1 a:hover { color: #C8A96E; }
+#user-tools { font-size: 12px; letter-spacing: 0.05em; }
+#user-tools a { color: #D4C9C0; }
+#user-tools a:hover { color: #C8A96E; }
+
+/* ── 5. Navigation sidebar ───────────────────────────────────────────────── */
+#nav-sidebar {
+  background: #F7F5F0;
+  border-right: 1px solid #E4DDD5;
+  color: #2C1810;
+}
+.nav-sidebar .module {
+  background: transparent;
+}
+.nav-sidebar .module caption,
+.nav-sidebar .module > table > caption {
+  background: #EDF0E8;
+  color: #5C8A5A;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-left: 3px solid #5C8A5A;
+}
+.nav-sidebar th a,
+.nav-sidebar td a {
+  padding: 6px 16px;
+  color: #2C1810;
+  font-size: 13px;
+  display: block;
+}
+.nav-sidebar th a:hover,
+.nav-sidebar td a:hover {
+  background: #EDF0E8;
+  color: #5C8A5A;
+}
+.nav-sidebar .current-app .section:link,
+.nav-sidebar .current-app .section:visited {
+  color: #5C8A5A;
+  font-weight: 600;
+  border-left: 3px solid #C8A96E;
+  padding-left: 13px;
+}
+
+/* ── 6. Breadcrumbs ──────────────────────────────────────────────────────── */
+div.breadcrumbs {
+  background: #3D6E3B;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 10px 20px;
+  color: #D4C9C0;
+}
+div.breadcrumbs a { color: #F7F5F0; }
+div.breadcrumbs a:hover { color: #C8A96E; }
+
+/* ── 7. Module / section headings ────────────────────────────────────────── */
+.module > h2, .module > table > caption {
+  background: #EDF0E8;
+  color: #2C1810;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-left: 3px solid #5C8A5A;
+}
+
+/* ── 8. Buttons ──────────────────────────────────────────────────────────── */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  background: #5C8A5A;
+  color: #F7F5F0;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  padding: 8px 16px;
+  transition: background 0.2s;
+}
+.button:hover, input[type=submit]:hover, input[type=button]:hover { background: #3D6E3B; }
+.button.default, input[type=submit].default { background: #2C1810; }
+.button.default:hover { background: #1A0E08; }
+.deletelink, a.deletelink { background: #C87070; }
+.deletelink:hover, a.deletelink:hover { background: #A85050; }
+
+/* ── 9. Links ────────────────────────────────────────────────────────────── */
+a { color: #5C8A5A; }
+a:hover { color: #3D6E3B; }
+
+/* ── 10. Change-list table ───────────────────────────────────────────────── */
+#changelist table thead th {
+  background: #EDF0E8;
+  color: #2C1810;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 2px solid #D4C9C0;
+}
+#changelist table thead th a { color: #2C1810; }
+#changelist table tbody tr:nth-child(odd) { background: #FAF8F5; }
+#changelist table tbody tr:hover { background: #F0EDE8; }
+#changelist table tbody tr.selected { background: #F5EFE4; }
+
+/* ── 11. Search bar ──────────────────────────────────────────────────────── */
+#toolbar { background: #F7F5F0; border-bottom: 1px solid #E4DDD5; }
+#searchbar { border: 1px solid #D4C9C0; border-radius: 4px; padding: 6px 10px; }
+#searchbar:focus { outline: 2px solid #5C8A5A; border-color: transparent; }
+
+/* ── 12. Filters sidebar (change list) ──────────────────────────────────── */
+#changelist-filter {
+  background: #FAF8F5;
+  border-left: 1px solid #E4DDD5;
+}
+#changelist-filter h2 {
+  background: #EDF0E8;
+  color: #5C8A5A;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-left: 3px solid #5C8A5A;
+  font-family: 'DM Sans', sans-serif;
+}
+#changelist-filter h3 { color: #2C1810; font-size: 13px; font-weight: 600; }
+#changelist-filter ul li a { color: #5C8A5A; font-size: 13px; }
+#changelist-filter ul li.selected a { color: #2C1810; font-weight: 600; }
+
+/* ── 13. Forms ───────────────────────────────────────────────────────────── */
+.form-row { border-bottom: 1px solid #F0EDE8; }
+input[type=text]:focus, input[type=email]:focus, input[type=number]:focus,
+textarea:focus, select:focus {
+  outline: 2px solid #5C8A5A;
+  border-color: transparent;
+}
+fieldset.module {
+  border: 1px solid #E4DDD5;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* ── 14. Object tools (top-right action links) ───────────────────────────── */
+ul.object-tools li a {
+  background: #2C1810;
+  border-radius: 4px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+ul.object-tools li a:hover { background: #5C8A5A; }
+
+/* ── 15. Messages ────────────────────────────────────────────────────────── */
+ul.messagelist li { border-left: 4px solid #5C8A5A; }
+ul.messagelist li.error { border-color: #C87070; }
+ul.messagelist li.warning { border-color: #C8A96E; }
+
+/* ── 16. Login page ──────────────────────────────────────────────────────── */
+body.login { background: #2C1810; }
+body.login #header { display: none; }
+body.login #content-main { max-width: 420px; margin: 60px auto; }
+body.login .form-row input { width: 100%; box-sizing: border-box; }

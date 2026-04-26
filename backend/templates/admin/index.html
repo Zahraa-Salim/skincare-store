@@ -1,0 +1,127 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+  .lum-grid { display: grid; gap: 16px; margin-bottom: 24px; }
+  .lum-4col { grid-template-columns: repeat(4, 1fr); }
+  .lum-2col { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 900px) { .lum-4col, .lum-2col { grid-template-columns: 1fr; } }
+  .lum-card {
+    background: #fff;
+    border: 1px solid #E4DDD5;
+    border-left: 3px solid #5C8A5A;
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .lum-stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #7A6A5A; margin-bottom: 6px; }
+  .lum-stat-value { font-size: 30px; font-weight: 700; color: #2c1810; }
+  .lum-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .lum-table td { padding: 8px 4px; border-bottom: 1px solid #F0EDE8; color: #555; }
+  .lum-table td:last-child { text-align: right; }
+  .lum-table a { color: #5C8A5A; text-decoration: none; font-weight: 500; }
+  .lum-table a:hover { color: #3D6E3B; text-decoration: none; }
+  .lum-h2 { font-size: 16px; font-weight: 600; color: #2c1810; margin: 0 0 14px; border-bottom: 2px solid #5C8A5A; padding-bottom: 8px; }
+  .lum-warn { color: #C8A96E; font-weight: 600; }
+  .lum-danger { color: #C87070; font-weight: 600; }
+</style>
+
+<!-- Stat cards -->
+<div class="lum-grid lum-4col">
+  <div class="lum-card">
+    <div class="lum-stat-label">Total Revenue</div>
+    <div class="lum-stat-value">${{ total_revenue|floatformat:0 }}</div>
+  </div>
+  <div class="lum-card">
+    <div class="lum-stat-label">Orders This Week</div>
+    <div class="lum-stat-value">{{ orders_this_week }}</div>
+  </div>
+  <div class="lum-card">
+    <div class="lum-stat-label">Low Stock Products</div>
+    <div class="lum-stat-value lum-warn">{{ low_stock_products|length }}</div>
+  </div>
+  <div class="lum-card">
+    <div class="lum-stat-label">Unread Messages</div>
+    <div class="lum-stat-value">{{ unread_messages }}</div>
+  </div>
+</div>
+
+<!-- Revenue chart -->
+<div class="lum-card" style="margin-bottom:24px">
+  <div class="lum-h2">Revenue — Last 14 Days</div>
+  <canvas id="revenueChart" height="70"></canvas>
+</div>
+
+<!-- Bottom row -->
+<div class="lum-grid lum-2col">
+  <!-- Top products -->
+  <div class="lum-card">
+    <div class="lum-h2">Top Selling Products</div>
+    {% if top_products %}
+    <table class="lum-table">
+      {% for p in top_products %}
+      <tr>
+        <td><a href="{% url 'lumiere_admin:products_product_change' p.id %}">{{ p.name }}</a></td>
+        <td>{{ p.order_count }} orders</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p style="color:#aaa;font-size:13px">No orders yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- Low stock -->
+  <div class="lum-card">
+    <div class="lum-h2 lum-warn">Low Stock Alert (&lt; 10 units)</div>
+    {% if low_stock_products %}
+    <table class="lum-table">
+      {% for p in low_stock_products %}
+      <tr>
+        <td>
+          <a href="{% url 'lumiere_admin:products_product_change' p.id %}">{{ p.name }}</a>
+        </td>
+        <td class="{% if p.stock == 0 %}lum-danger{% endif %}">
+          {% if p.stock == 0 %}Out of stock{% else %}{{ p.stock }} left{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p style="color:#aaa;font-size:13px">All products well-stocked.</p>
+    {% endif %}
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script>
+(function() {
+  var chartData = {{ chart_data|safe }};
+  if (!chartData.length) return;
+  new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+      labels: chartData.map(function(d) { return d.day; }),
+      datasets: [{
+        label: 'Revenue ($)',
+        data: chartData.map(function(d) { return d.revenue; }),
+        borderColor: '#5C8A5A',
+        backgroundColor: 'rgba(92,138,90,0.15)',
+        tension: 0.3,
+        fill: true,
+        pointRadius: 3,
+        pointBackgroundColor: '#5C8A5A',
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, grid: { color: '#f5ede8' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+})();
+</script>
+{% endblock %}
