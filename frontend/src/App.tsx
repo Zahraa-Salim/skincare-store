@@ -8,6 +8,7 @@ import { WishlistProvider } from './contexts/WishlistContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
+import { CustomCursor } from './components/CustomCursor';
 import { Home } from './pages/Home';
 import { Shop } from './pages/Shop';
 import { ProductDetail } from './pages/ProductDetail';
@@ -68,6 +69,7 @@ export function App() {
         <CartProvider>
           <WishlistProvider>
             <Router>
+              <CustomCursor />
               <ScrollOnNavigate />
               <div className="flex flex-col min-h-screen">
                 <Navbar />
